@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>register Page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background"></div>
+    <div class="container">
+        <form class="glass-card" action="/register" method="post">
+            <h2>Create an Account</h2>
+            <p>Please fill in the details below.</p>
+
+            <label for="fullname">Full name:</label>
+            <input type="text" id="username" name= "name" placeholder="John doe" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name= "email" placeholder="your@example.com" required>
+
+            <label for="password">Password:</label>
+            <input type="password" id="password" name= "password" placeholder="***********" required>
+
+            <button type="submit">Register</button>
+
+            <div class="footer">
+                <p>Already have an account? <a href="/login.html">Login here</a></p>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
