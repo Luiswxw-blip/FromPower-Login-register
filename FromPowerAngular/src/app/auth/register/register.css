@@ -1,0 +1,7 @@
+:host { display: block; }
+
+form { margin-top: 24px; }
+
+button[type="submit"] { width: 100%; }
+
+

@@ -22,6 +22,7 @@
               }
             ],
             "styles": [
+              "node_modules/@angular/material/prebuilt-themes/deeppurple-amber.css",
               "src/styles.css"
             ],
             "server": "src/main.server.ts",
@@ -86,5 +87,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "0bbb4191-dff9-4c8f-a5dc-f9c10a7703df"
   }
 }

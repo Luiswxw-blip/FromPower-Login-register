@@ -12,17 +12,39 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
+// Enable JSON body parsing for API endpoints
+app.use(express.json());
+
+// Mock Auth API endpoints for local testing
+app.post('/api/auth/login', (req, res) => {
+  const { email, password } = req.body ?? {};
+  if (!email || !password) {
+    return res.status(400).json({ message: 'Email y contraseña son requeridos' });
+  }
+  // Return a dummy token
+  return res.json({ token: 'test-token', user: { email } });
+});
+
+app.post('/api/auth/register', (req, res) => {
+  const { name, email, password } = req.body ?? {};
+  if (!name || !email || !password) {
+    return res.status(400).json({ message: 'Nombre, email y contraseña son requeridos' });
+  }
+  return res.status(201).json({ message: 'Registro exitoso' });
+});
+
+app.get('/api/auth/me', (req, res) => {
+  const authHeader = req.header('authorization') ?? '';
+  const token = authHeader.replace('Bearer ', '');
+  if (token !== 'test-token') {
+    return res.status(401).json({ message: 'No autorizado' });
+  }
+  return res.json({ email: 'user@example.com', name: 'Test User' });
+});
+
+app.post('/api/auth/logout', (_req, res) => {
+  return res.status(204).send();
+});
 
 /**
  * Serve static files from /browser
